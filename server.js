@@ -6,6 +6,11 @@ const { Server } = require("socket.io");
 
 dotenv.config(); // Load environment variables
 
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET environment variable is not set");
+  process.exit(1);
+}
+
 const connectDB = require("./config/db");
 const { registerSocketHandlers } = require("./services/realtime");
 

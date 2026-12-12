@@ -3,7 +3,7 @@ const User = require("../models/User");
 const Complaint = require("../models/Complaint");
 const Notification = require("../models/Notification");
 
-const JWT_SECRET = process.env.JWT_SECRET || "ekotro-dev-secret";
+const JWT_SECRET = process.env.JWT_SECRET;
 let ioInstance = null;
 const coordinationRoles = new Set(["officer", "admin", "field_worker"]);
 
